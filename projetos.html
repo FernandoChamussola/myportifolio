@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="pt-MZ">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projetos — Fernando</title>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;700;900&family=Kode+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            background: #1e2030;
+            color: #c8cad8;
+            font-family: 'Barlow', sans-serif;
+            height: 100vh;
+            overflow: hidden;
+            cursor: none;
+        }
+
+        /* CURSOR */
+        .cursor {
+            position: fixed; width: 28px; height: 28px;
+            border: 1px solid rgba(200,202,216,0.4); border-radius: 50%;
+            pointer-events: none; z-index: 9999;
+            transform: translate(-50%,-50%);
+            transition: width .3s, height .3s, border-color .3s;
+        }
+        .cursor-dot {
+            position: fixed; width: 4px; height: 4px;
+            background: #c8cad8; border-radius: 50%;
+            pointer-events: none; z-index: 9999;
+            transform: translate(-50%,-50%);
+        }
+
+        /* HEADER */
+        header {
+            position: fixed;
+            top: 0; left: 0; width: 100%;
+            padding: 28px 36px;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 1100;
+        }
+        .logo {
+            font-weight: 900; font-size: 1.2rem; color: rgba(200,202,216,0.65);
+            text-decoration: none; border: 1.5px solid rgba(200,202,216,0.2);
+            border-radius: 50%; width: 44px; height: 44px;
+            display: flex; align-items: center; justify-content: center;
+            transition: color .3s, border-color .3s;
+        }
+        .logo:hover { color: rgba(200,202,216,1); border-color: rgba(200,202,216,.55); }
+
+        .grid-icon {
+            display: grid; grid-template-columns: repeat(3, 4px); gap: 3px;
+            opacity: .35; transition: opacity .3s; cursor: none;
+        }
+        .grid-icon:hover { opacity: .85; }
+        .grid-icon span { width: 4px; height: 4px; background: #fff; border-radius: 50%; display: block; }
+
+        /* LAYOUT */
+        .main-layout {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            height: 100vh; width: 100%;
+            align-items: flex-end;
+        }
+
+        /* PREVIEW */
+        .preview-side {
+            width: 100%; height: 100vh;
+            display: flex; align-items: flex-end; justify-content: flex-start;
+        }
+        .project-preview {
+            width: 95%; height: 82vh;
+            background: rgba(255,255,255,0.03);
+            border-radius: 0 100px 0 0;
+            overflow: hidden;
+        }
+        #projectImage {
+            width: 100%; height: 100%;
+            object-fit: cover; opacity: 0.9;
+            transition: opacity 0.35s ease;
+        }
+
+        /* LISTA */
+        .list-side {
+            display: flex; flex-direction: column;
+            height: 82vh;
+            padding-right: 6vw; padding-left: 2vw;
+        }
+        .work-header {
+            display: flex; justify-content: space-between; align-items: baseline;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #fff;
+        }
+        .work-header h1 {
+            font-weight: 900; font-size: clamp(3rem, 5vw, 4.5rem);
+            color: #f0f2ff; letter-spacing: 0.02em;
+        }
+        .work-count { font-size: 1.2rem; color: #fff; opacity: 0.8; }
+
+        .scroll-area { overflow-y: auto; flex: 1; padding-top: 10px; }
+        .scroll-area::-webkit-scrollbar { width: 0px; }
+
+        /* ITENS */
+        .project-item {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 28px 0;
+            border-bottom: 1px solid rgba(200,202,216,0.15);
+            text-decoration: none;
+            transition: padding-left 0.3s ease, background 0.3s ease;
+            cursor: none;
+        }
+        .project-item:hover {
+            padding-left: 10px;
+            background: rgba(255,255,255,0.02);
+        }
+
+        .project-name {
+            font-weight: 700; font-size: 1.7rem;
+            color: #f0f2ff; text-transform: lowercase;
+            transition: transform 0.3s ease, color 0.3s ease;
+        }
+        .project-item:hover .project-name {
+            transform: translateX(12px);
+            color: #fff;
+        }
+
+        .project-meta {
+            display: flex; flex-direction: column; align-items: flex-end; gap: 4px;
+        }
+        .project-category {
+            font-size: 0.9rem;
+            color: rgba(200,202,216,0.45);
+        }
+        .project-arrow {
+            font-family: 'Kode Mono', monospace;
+            font-size: 0.75rem;
+            color: rgba(200,202,216,0.2);
+            opacity: 0;
+            transform: translateX(-6px);
+            transition: opacity 0.3s, transform 0.3s;
+        }
+        .project-item:hover .project-arrow {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* RESPONSIVO */
+        @media (max-width: 900px) {
+            body { overflow-y: auto; height: auto; }
+            .main-layout { grid-template-columns: 1fr; height: auto; }
+            .preview-side { display: none; }
+            .list-side { height: auto; min-height: 100vh; padding-top: 100px; padding-right: 24px; padding-left: 24px; padding-bottom: 40px; }
+            .scroll-area { overflow-y: visible; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+
+<header>
+    <a href="index.html" class="logo">F</a>
+    <div class="grid-icon" id="menuToggle">
+        <span></span><span></span><span></span>
+        <span></span><span></span><span></span>
+        <span></span><span></span><span></span>
+    </div>
+</header>
+
+<main class="main-layout">
+    <div class="preview-side">
+        <div class="project-preview">
+            <img id="projectImage" src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1000" alt="Pré-visualização do projeto">
+        </div>
+    </div>
+
+    <div class="list-side">
+        <div class="work-header">
+            <h1>WORK</h1>
+            <span class="work-count">4</span>
+        </div>
+
+        <div class="scroll-area">
+            <nav>
+                <a href="projeto-detalhe.html?id=fastbuild" class="project-item" data-img="fastbuild.png">
+                    <span class="project-name">FastBuild</span>
+                    <div class="project-meta">
+                        <span class="project-category">CLI</span>
+                        <span class="project-arrow">ver projeto →</span>
+                    </div>
+                </a>
+                <a href="projeto-detalhe.html?id=unizambeze-site" class="project-item" data-img="https://images.unsplash.com/photo-1558494949-ef010cbdcc51?q=80&w=1000">
+                    <span class="project-name">UniZambeze - Site Oficial</span>
+                    <div class="project-meta">
+                        <span class="project-category">Web Development</span>
+                        <span class="project-arrow">ver projeto →</span>
+                    </div>
+                </a>
+                <a href="projeto-detalhe.html?id=oruma" class="project-item" data-img="oruma.png">
+                    <span class="project-name">ORUMA - Marketplace de Música</span>
+                    <div class="project-meta">
+                        <span class="project-category">Web Development</span>
+                        <span class="project-arrow">ver projeto →</span>
+                    </div>
+                </a>
+                <a href="projeto-detalhe.html?id=farol" class="project-item" data-img="farol.png">
+                    <span class="project-name">Farol - Platform DevOps</span>
+                    <div class="project-meta">
+                        <span class="project-category">DevOps</span>
+                        <span class="project-arrow">ver projeto →</span>
+                    </div>
+                </a>
+                <a href="projeto-detalhe.html?id=SystemAGT" class="project-item" data-img="SystemAGT.png">
+                    <span class="project-name">SystemAGT - Sistema de Gestão Financeira</span>
+                    <div class="project-meta">
+                        <span class="project-category">Software Development</span>
+                        <span class="project-arrow">ver projeto →</span>
+                    </div>
+                </a>
+            </nav>
+        </div>
+    </div>
+</main>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+
+    // ── CURSOR ────────────────────────────────────────────────────
+    const cursor = document.getElementById('cursor');
+    const dot    = document.getElementById('cursorDot');
+    let mx=0, my=0, lx=0, ly=0;
+    document.addEventListener('mousemove', e => { mx=e.clientX; my=e.clientY; });
+    (function tick() {
+        lx += (mx-lx)*.10; ly += (my-ly)*.10;
+        cursor.style.left=lx+'px'; cursor.style.top=ly+'px';
+        dot.style.left=mx+'px';   dot.style.top=my+'px';
+        requestAnimationFrame(tick);
+    })();
+    document.addEventListener('mouseover', e => {
+        const big = e.target.closest('a, button, .grid-icon');
+        cursor.style.width       = big ? '50px' : '28px';
+        cursor.style.height      = big ? '50px' : '28px';
+        cursor.style.borderColor = big ? 'rgba(200,202,216,.7)' : 'rgba(200,202,216,.4)';
+    });
+
+    // ── HOVER IMAGEM ──────────────────────────────────────────────
+    const items      = document.querySelectorAll('.project-item');
+    const displayImg = document.getElementById('projectImage');
+
+    items.forEach(item => {
+        item.addEventListener('mouseenter', () => {
+            const src = item.getAttribute('data-img');
+            if (!src) return;
+            displayImg.style.opacity = '0';
+            setTimeout(() => {
+                displayImg.src = src;
+                displayImg.style.opacity = '0.9';
+            }, 175);
+        });
+    });
+
+    // ── MENU OVERLAY ──────────────────────────────────────────────
+    const overlay = document.createElement('div');
+    overlay.id = 'navOverlay';
+    Object.assign(overlay.style, {
+        position: 'fixed', inset: '0', background: '#1e2030', zIndex: '2000',
+        display: 'flex', flexDirection: 'column', justifyContent: 'center',
+        padding: '0 10vw', opacity: '0', pointerEvents: 'none',
+        transition: 'opacity 0.45s cubic-bezier(0.77,0,0.175,1)',
+    });
+
+    overlay.innerHTML = `
+        <div style="position:absolute;top:0;left:0;right:0;padding:28px 36px;display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-family:'Barlow';font-weight:900;color:rgba(200,202,216,.65);border:1.5px solid rgba(200,202,216,.2);border-radius:50%;width:44px;height:44px;display:flex;align-items:center;justify-content:center;">F</span>
+            <div style="display:flex;align-items:center;gap:18px;">
+                <span style="font-family:'Kode Mono',monospace;font-size:.72rem;color:rgba(200,202,216,.4);letter-spacing:.12em;">PT</span>
+                <button id="closeMenu" style="background:none;border:none;cursor:none;color:rgba(200,202,216,.5);display:flex;align-items:center;">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
+                </button>
+            </div>
+        </div>
+        <nav>
+            <ul id="navList" style="list-style:none;padding:0;margin:0;">
+                <li><span class="num">01</span><a href="index.html">Início</a></li>
+                <li><span class="num">02</span><a href="projetos.html">Projetos</a></li>
+                <li><span class="num">03</span><a href="sobre.html">Sobre</a></li>
+                <li><span class="num">04</span><a href="contato.html">Contato</a></li>
+            </ul>
+            <div style="margin-top:40px;display:flex;gap:36px;">
+                <a href="#" style="font-family:'Kode Mono',monospace;font-size:.82rem;color:rgba(200,202,216,.4);text-decoration:none;letter-spacing:.05em;">↗ instagram</a>
+                <a href="#" style="font-family:'Kode Mono',monospace;font-size:.82rem;color:rgba(200,202,216,.4);text-decoration:none;letter-spacing:.05em;">↗ linkedin</a>
+            </div>
+        </nav>
+    `;
+
+    const style = document.createElement('style');
+    style.textContent = `
+        #navList li { display:flex; align-items:baseline; gap:6px; overflow:hidden; padding:2px 0; }
+        #navList li .num { font-family:'Kode Mono',monospace; font-size:.72rem; color:rgba(200,202,216,.3); letter-spacing:.1em; }
+        #navList li a {
+            font-family:'Barlow',sans-serif; font-weight:900;
+            font-size:clamp(3rem,8vw,7rem); text-transform:uppercase;
+            color:rgba(240,242,255,.92); text-decoration:none; line-height:1;
+            display:block; transform:translateY(110%);
+            transition:color .3s, transform .65s cubic-bezier(0.16,1,0.3,1);
+        }
+        #navList li a:hover { color:rgba(200,202,216,.45); }
+        #navOverlay.open #navList li:nth-child(1) a { transform:translateY(0); transition-delay:.05s; }
+        #navOverlay.open #navList li:nth-child(2) a { transform:translateY(0); transition-delay:.10s; }
+        #navOverlay.open #navList li:nth-child(3) a { transform:translateY(0); transition-delay:.15s; }
+        #navOverlay.open #navList li:nth-child(4) a { transform:translateY(0); transition-delay:.20s; }
+    `;
+    document.head.appendChild(style);
+    document.body.appendChild(overlay);
+
+    const menuToggle = document.getElementById('menuToggle');
+    let menuOpen = false;
+
+    function openMenu() {
+        menuOpen = true;
+        overlay.style.opacity = '1'; overlay.style.pointerEvents = 'all'; overlay.classList.add('open');
+        menuToggle.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(200,202,216,.7)" stroke-width="1.5"><path d="M18 6L6 18M6 6l12 12"/></svg>`;
+        menuToggle.style.opacity = '1';
+    }
+    function closeMenu() {
+        menuOpen = false;
+        overlay.style.opacity = '0'; overlay.style.pointerEvents = 'none'; overlay.classList.remove('open');
+        menuToggle.innerHTML = `<span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>`;
+        menuToggle.querySelectorAll('span').forEach(s => { s.style.cssText = 'width:4px;height:4px;background:#fff;border-radius:50%;display:block;'; });
+        menuToggle.style.opacity = '';
+    }
+
+    menuToggle.addEventListener('click', () => menuOpen ? closeMenu() : openMenu());
+    document.getElementById('closeMenu').addEventListener('click', closeMenu);
+
+});
+</script>
+
+</body>
+</html>

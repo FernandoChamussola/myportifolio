@@ -1,0 +1,264 @@
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg: #2a2c3a;
+            --text: #c8cad8;
+            --name: #a8afc8;
+        }
+
+        html, body {
+            width: 100%; height: 100%;
+            overflow: hidden;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Barlow', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            cursor: none;
+            position: relative;
+        }
+
+        /* NOISE */
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 500;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E");
+            opacity: 0.55;
+            mix-blend-mode: overlay;
+        }
+
+        /* CURSOR */
+        .cursor {
+            position: fixed;
+            width: 28px; height: 28px;
+            border: 1px solid rgba(200,202,216,0.4);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: width 0.3s, height 0.3s, border-color 0.3s;
+        }
+        .cursor-dot {
+            position: fixed;
+            width: 4px; height: 4px;
+            background: var(--text);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+        }
+
+        canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%; height: 100%;
+            z-index: 0;
+        }
+
+        /* HEADER */
+        header {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 100;
+            padding: 28px 36px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Barlow', sans-serif;
+            font-weight: 900;
+            font-size: 1.2rem;
+            color: rgba(200,202,216,0.65);
+            text-decoration: none;
+            border: 1.5px solid rgba(200,202,216,0.2);
+            border-radius: 50%;
+            width: 44px; height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: color 0.3s, border-color 0.3s;
+            letter-spacing: 0;
+        }
+        .logo:hover { color: rgba(200,202,216,1); border-color: rgba(200,202,216,0.55); }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+        .header-btn {
+            background: none;
+            border: none;
+            color: rgba(200,202,216,0.4);
+            font-size: 0.72rem;
+            letter-spacing: 0.12em;
+            cursor: none;
+            font-family: 'Kode Mono', monospace;
+            transition: color 0.3s;
+        }
+        .header-btn:hover { color: rgba(200,202,216,0.85); }
+
+        .sun-icon {
+            width: 16px; height: 16px;
+            opacity: 0.4;
+            cursor: none;
+            transition: opacity 0.3s;
+            color: rgba(200,202,216,1);
+        }
+        .sun-icon:hover { opacity: 0.85; }
+
+        .grid-icon {
+            display: grid;
+            grid-template-columns: repeat(3,4px);
+            gap: 3px;
+            opacity: 0.35;
+            transition: opacity 0.3s;
+            cursor: none;
+        }
+        .grid-icon:hover { opacity: 0.85; }
+        .grid-icon span {
+            width: 4px; height: 4px;
+            background: rgba(200,202,216,1);
+            border-radius: 50%;
+            display: block;
+        }
+
+        /* HERO */
+        .hero {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 0 20px;
+            opacity: 0;
+            transition: opacity 1s ease;
+        }
+        .hero.visible { opacity: 1; }
+
+        .hero-title {
+            font-family: 'Barlow', sans-serif;
+            font-weight: 900;
+            font-size: clamp(1.9rem, 4.8vw, 4.6rem);
+            line-height: 1.1;
+            letter-spacing: 0.055em;
+            text-transform: uppercase;
+            color: rgba(168,175,200,0.45);
+        }
+
+        .hero-title .name {
+            color: rgba(185,192,218,0.92);
+            filter: drop-shadow(0 0 22px rgba(168,175,210,0.22));
+        }
+
+        .hero-sub {
+            font-family: 'Kode Mono', monospace;
+            font-size: clamp(0.72rem, 1.1vw, 0.9rem);
+            color: rgba(200,202,216,0.38);
+            line-height: 1.8;
+            margin-top: 20px;
+            letter-spacing: 0.03em;
+        }
+
+        .hero-links {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 44px;
+        }
+        .hero-links a {
+            font-family: 'Kode Mono', monospace;
+            font-size: 0.82rem;
+            color: rgba(200,202,216,0.5);
+            text-decoration: none;
+            letter-spacing: 0.04em;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            position: relative;
+            transition: color 0.3s;
+        }
+        .hero-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px; left: 0; right: 0;
+            height: 1px;
+            background: currentColor;
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.35s cubic-bezier(0.16,1,0.3,1);
+        }
+        .hero-links a:hover { color: rgba(200,202,216,0.9); }
+        .hero-links a:hover::after { transform: scaleX(1); }
+
+        /* BOTTOM */
+        .bottom-left {
+            position: fixed;
+            bottom: 26px; left: 36px;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .circle-indicator {
+            width: 22px; height: 22px;
+            border: 1px solid rgba(200,202,216,0.2);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .circle-indicator::after {
+            content: '';
+            width: 5px; height: 5px;
+            background: rgba(200,202,216,0.35);
+            border-radius: 50%;
+        }
+        .bottom-label {
+            font-family: 'Kode Mono', monospace;
+            font-size: 0.62rem;
+            color: rgba(200,202,216,0.25);
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        .copyright {
+            position: fixed;
+            bottom: 26px; right: 36px;
+            z-index: 100;
+            font-family: 'Kode Mono', monospace;
+            font-size: 0.62rem;
+            color: rgba(200,202,216,0.2);
+            letter-spacing: 0.1em;
+        }
+
+        /* LOADER */
+        .loader {
+            position: fixed;
+            inset: 0;
+            background: #23253200;
+            background: #252737;
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.9s ease;
+        }
+        .loader.done { opacity: 0; pointer-events: none; }
+        .loader-text {
+            font-family: 'Kode Mono', monospace;
+            font-size: 0.8rem;
+            color: rgba(200,202,216,0.3);
+            letter-spacing: 0.18em;
+            animation: pulse 1.2s ease-in-out infinite;
+        }
+        @keyframes pulse { 0%,100%{opacity:0.3} 50%{opacity:0.75} }
+    </style>

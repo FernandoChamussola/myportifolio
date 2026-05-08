@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="pt-MZ">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contato — Fernando</title>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;700;900&family=Kode+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* RESET & BASE */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: #1e2030;
+            color: #c8cad8;
+            font-family: 'Barlow', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* HEADER (IGUAL AO INDEX E SOBRE) */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 28px 36px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 900;
+        }
+
+        .logo {
+            font-weight: 900;
+            font-size: 1.2rem;
+            color: rgba(200,202,216,0.65);
+            text-decoration: none;
+            border: 1.5px solid rgba(200,202,216,0.2);
+            border-radius: 50%;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .grid-icon {
+            display: grid;
+            grid-template-columns: repeat(3, 4px);
+            gap: 3px;
+            cursor: pointer;
+        }
+
+        .grid-icon span {
+            width: 4px;
+            height: 4px;
+            background: rgba(200,202,216,1);
+            border-radius: 50%;
+            display: block;
+        }
+
+        /* SEÇÃO DE CONTATO (ESTILO DA IMAGEM) */
+        main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0 10vw;
+            margin-top: 60px;
+        }
+
+        .contact-title {
+            font-size: clamp(3rem, 10vw, 6rem);
+            font-weight: 900;
+            letter-spacing: 0.02em;
+            color: #f0f2ff;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .contact-line {
+            width: 100%;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.8);
+            margin-bottom: 50px;
+        }
+
+        .contact-content {
+            display: flex;
+            gap: 12vw;
+            flex-wrap: wrap;
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 30px;
+            align-items: flex-start;
+        }
+
+        .contact-label {
+            font-family: 'Barlow', sans-serif;
+            font-weight: 900;
+            font-size: 0.9rem;
+            color: #f0f2ff;
+            letter-spacing: 0.1em;
+            margin-top: 4px;
+        }
+
+        .links-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .contact-link {
+            font-family: 'Kode Mono', monospace;
+            font-size: 1.1rem;
+            color: rgba(200, 202, 216, 0.6);
+            text-decoration: none;
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+
+        .contact-link:hover {
+            color: #fff;
+            transform: translateX(8px);
+        }
+
+        /* FOOTER */
+        footer {
+            padding: 40px 10vw;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: 'Kode Mono', monospace;
+            font-size: 0.75rem;
+            color: rgba(200, 202, 216, 0.3);
+        }
+
+        .location { display: flex; align-items: center; gap: 8px; }
+        .dot { width: 6px; height: 6px; background: #fff; border-radius: 50%; box-shadow: 0 0 8px #fff; }
+
+        @media (max-width: 768px) {
+            .contact-content { flex-direction: column; gap: 40px; }
+            .contact-item { flex-direction: column; gap: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="index.html" class="logo">F</a>
+    <div class="header-right">
+        <button class="header-btn" style="background:none; border:none; color:rgba(200,202,216,0.4); font-family:'Kode Mono'; cursor:pointer; font-size:0.72rem; margin-right:10px;">PT</button>
+        <div class="grid-icon" id="menuToggle">
+            <span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+        </div>
+    </div>
+</header>
+
+<main>
+    <h1 class="contact-title">CONTACT</h1>
+    <div class="contact-line"></div>
+
+    <div class="contact-content">
+        <div class="contact-item">
+            <span class="contact-label">MAIL</span>
+            <div class="links-container">
+                <a href="mailto:fernandochamussola@gmail.com" class="contact-link">↗ fernandochamussola@gmail.com</a>
+            </div>
+        </div>
+
+        <div class="contact-item">
+            <span class="contact-label">SOCIAL MEDIAS</span>
+            <div class="links-container">
+                <a href="#" class="contact-link">↗ instagram</a>
+                <a href="#" class="contact-link">↗ linkedin</a>
+                <a href="#" class="contact-link">↗ github</a>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <div class="location">
+        <div class="dot"></div>
+        <span>Moçambique</span>
+    </div>
+    <div class="copy">Fernando © 2026</div>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+
+    // ── MENU OVERLAY (MESMA LÓGICA DO INDEX/SOBRE) ──
+    const overlay = document.createElement('div');
+    overlay.id = 'navOverlay';
+    Object.assign(overlay.style, {
+        position: 'fixed',
+        inset: '0',
+        background: '#1e2030',
+        zIndex: '1000',
+        display: 'flex',
+        flexDirection: 'column',
+        justifyContent: 'center',
+        padding: '0 10vw',
+        opacity: '0',
+        pointerEvents: 'none',
+        transition: 'opacity 0.45s cubic-bezier(0.77,0,0.175,1)',
+    });
+
+    overlay.innerHTML = `
+        <div style="position:absolute; top:0; left:0; right:0; padding:28px 36px; display:flex; justify-content:space-between; align-items:center;">
+            <div style="display:flex; align-items:center; gap:14px;">
+                <span style="font-family:'Barlow'; font-weight:900; font-size:1.2rem; color:rgba(200,202,216,0.65); border:1.5px solid rgba(200,202,216,0.2); border-radius:50%; width:44px; height:44px; display:flex; align-items:center; justify-content:center;">F</span>
+                <span style="font-family:'Kode Mono'; font-size:0.75rem; color:rgba(200,202,216,0.35); letter-spacing:0.08em;">fernando / dev</span>
+            </div>
+            <button id="closeMenu" style="background:none; border:none; cursor:pointer; color:rgba(200,202,216,0.5);">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M18 6L6 18M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+        <nav>
+            <ul id="navList" style="list-style:none; padding:0; margin:0;">
+                <li style="display:flex; align-items:baseline; gap:10px; overflow:hidden;">
+                    <span style="font-family:'Kode Mono'; font-size:0.72rem; color:rgba(200,202,216,0.3);">01</span>
+                    <a href="index.html" class="nav-a">Início</a>
+                </li>
+                <li style="display:flex; align-items:baseline; gap:10px; overflow:hidden;">
+                    <span style="font-family:'Kode Mono'; font-size:0.72rem; color:rgba(200,202,216,0.3);">02</span>
+                    <a href="projetos.html" class="nav-a">Projetos</a>
+                </li>
+                <li style="display:flex; align-items:baseline; gap:10px; overflow:hidden;">
+                    <span style="font-family:'Kode Mono'; font-size:0.72rem; color:rgba(200,202,216,0.3);">03</span>
+                    <a href="sobre.html" class="nav-a">Sobre</a>
+                </li>
+                <li style="display:flex; align-items:baseline; gap:10px; overflow:hidden;">
+                    <span style="font-family:'Kode Mono'; font-size:0.72rem; color:rgba(200,202,216,0.3);">04</span>
+                    <a href="contato.html" class="nav-a">Contato</a>
+                </li>
+            </ul>
+        </nav>
+    `;
+
+    const style = document.createElement('style');
+    style.textContent = `
+        .nav-a {
+            font-family: 'Barlow', sans-serif; font-weight: 900; font-size: clamp(3rem, 8vw, 7rem);
+            text-transform: uppercase; color: rgba(240,242,255,0.92); text-decoration: none;
+            line-height: 1.1; display: block; transform: translateY(110%);
+            transition: transform 0.65s cubic-bezier(0.16,1,0.3,1), color 0.3s;
+        }
+        #navOverlay.open .nav-a { transform: translateY(0); }
+        .nav-a:hover { color: rgba(200,202,216,0.45); }
+        #navList li:nth-child(1) .nav-a { transition-delay: 0.05s; }
+        #navList li:nth-child(2) .nav-a { transition-delay: 0.10s; }
+        #navList li:nth-child(3) .nav-a { transition-delay: 0.15s; }
+        #navList li:nth-child(4) .nav-a { transition-delay: 0.20s; }
+    `;
+    document.head.appendChild(style);
+    document.body.appendChild(overlay);
+
+    const menuToggle = document.getElementById('menuToggle');
+    let menuOpen = false;
+
+    function openMenu() {
+        menuOpen = true;
+        overlay.style.opacity = '1';
+        overlay.style.pointerEvents = 'all';
+        overlay.classList.add('open');
+    }
+
+    function closeMenu() {
+        menuOpen = false;
+        overlay.style.opacity = '0';
+        overlay.style.pointerEvents = 'none';
+        overlay.classList.remove('open');
+    }
+
+    menuToggle.addEventListener('click', openMenu);
+    document.getElementById('closeMenu').addEventListener('click', closeMenu);
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="pt-MZ">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobre — Fernando</title>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;700;900&family=Kode+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: #1e2030;
+            color: #c8cad8;
+            font-family: 'Barlow', sans-serif;
+            min-height: 100vh;
+            cursor: none;
+        }
+
+        /* CURSOR */
+        .cursor {
+            position: fixed; width: 28px; height: 28px;
+            border: 1px solid rgba(200,202,216,0.4); border-radius: 50%;
+            pointer-events: none; z-index: 9999;
+            transform: translate(-50%,-50%);
+            transition: width .3s, height .3s, border-color .3s;
+        }
+        .cursor-dot {
+            position: fixed; width: 4px; height: 4px;
+            background: #c8cad8; border-radius: 50%;
+            pointer-events: none; z-index: 9999;
+            transform: translate(-50%,-50%);
+        }
+
+        /* HEADER */
+        header {
+            position: fixed; top: 0; left: 0; width: 100%;
+            padding: 28px 36px;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 900;
+        }
+        .logo {
+            font-weight: 900; font-size: 1.2rem;
+            color: rgba(200,202,216,0.65); text-decoration: none;
+            border: 1.5px solid rgba(200,202,216,0.2); border-radius: 50%;
+            width: 44px; height: 44px;
+            display: flex; align-items: center; justify-content: center;
+            transition: color .3s, border-color .3s;
+        }
+        .logo:hover { color: rgba(200,202,216,1); border-color: rgba(200,202,216,.55); }
+
+        .header-right { display: flex; align-items: center; gap: 18px; }
+        .header-btn {
+            background: none; border: none;
+            color: rgba(200,202,216,0.4); font-size: 0.72rem;
+            letter-spacing: 0.12em; font-family: 'Kode Mono', monospace; cursor: none;
+        }
+        .sun-icon { width: 16px; height: 16px; opacity: 0.4; cursor: none; }
+        .grid-icon {
+            display: grid; grid-template-columns: repeat(3, 4px); gap: 3px;
+            opacity: .35; transition: opacity .3s; cursor: none;
+        }
+        .grid-icon:hover { opacity: .85; }
+        .grid-icon span { width: 4px; height: 4px; background: rgba(200,202,216,1); border-radius: 50%; display: block; }
+
+        /* ── HERO ABOUT ─────────────────────────────────────────── */
+        .about-hero {
+            padding: 140px 80px 60px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 40px;
+            border-bottom: 1px solid rgba(200,202,216,0.1);
+        }
+
+        .about-hero-left { flex: 1; }
+
+        .about-tag {
+            font-family: 'Kode Mono', monospace;
+            font-size: .68rem; letter-spacing: .22em;
+            color: rgba(200,202,216,.3); text-transform: uppercase;
+            margin-bottom: 20px;
+            display: flex; align-items: center; gap: 12px;
+        }
+        .about-tag::before {
+            content: '';
+            display: inline-block; width: 20px; height: 1px;
+            background: rgba(200,202,216,.25);
+        }
+
+        .about-title {
+            font-size: clamp(4rem, 10vw, 9rem);
+            font-weight: 900; letter-spacing: -0.02em;
+            color: rgba(240,242,255,.88);
+            line-height: .95;
+            text-transform: uppercase;
+        }
+        .about-title .outline {
+            color: transparent;
+            -webkit-text-stroke: 1.5px rgba(200,202,216,.18);
+        }
+
+        .about-hero-right {
+            max-width: 380px;
+            padding-bottom: 8px;
+        }
+        .about-desc {
+            font-size: 1rem; line-height: 1.8;
+            color: rgba(200,202,216,.5);
+            margin-bottom: 24px;
+        }
+        .about-desc strong { color: rgba(200,202,216,.85); font-weight: 700; }
+
+        .resume-link {
+            display: inline-flex; align-items: center; gap: 8px;
+            font-family: 'Kode Mono', monospace; font-size: .82rem;
+            color: rgba(200,202,216,.4); text-decoration: none;
+            letter-spacing: .06em;
+            border-bottom: 1px solid rgba(200,202,216,.12);
+            padding-bottom: 3px;
+            transition: color .3s, border-color .3s;
+        }
+        .resume-link:hover { color: rgba(200,202,216,.9); border-color: rgba(200,202,216,.4); }
+
+        /* ── FOTO + INFO ────────────────────────────────────────── */
+        .about-body {
+            display: grid;
+            grid-template-columns: 1fr 1.6fr;
+            gap: 0;
+            min-height: 60vh;
+            border-bottom: 1px solid rgba(200,202,216,0.1);
+        }
+
+        /* Foto */
+        .photo-col {
+            border-right: 1px solid rgba(200,202,216,0.1);
+            padding: 60px 60px 60px 80px;
+            display: flex; flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .photo-wrap {
+            position: relative;
+            width: 100%;
+            max-width: 320px;
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        /* imagem preto e branco, ganha cor no hover */
+        .photo-wrap img {
+            width: 100%; display: block;
+            filter: grayscale(100%) brightness(.85);
+            transition: filter .6s cubic-bezier(0.16,1,0.3,1), transform .6s cubic-bezier(0.16,1,0.3,1);
+        }
+        .photo-wrap:hover img {
+            filter: grayscale(0%) brightness(1);
+            transform: scale(1.04);
+        }
+
+        /* overlay escuro que some no hover */
+        .photo-wrap::after {
+            content: '';
+            position: absolute; inset: 0;
+            background: rgba(30,32,48,.35);
+            transition: opacity .6s;
+        }
+        .photo-wrap:hover::after { opacity: 0; }
+
+        .photo-meta {
+            margin-top: 24px;
+        }
+        .photo-meta span {
+            display: block;
+            font-family: 'Kode Mono', monospace;
+            font-size: .62rem; letter-spacing: .15em;
+            color: rgba(200,202,216,.25); text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+        .photo-meta strong {
+            font-family: 'Barlow', sans-serif;
+            font-weight: 700; font-size: 1rem;
+            color: rgba(200,202,216,.6);
+        }
+
+        /* Skills col */
+        .skills-col {
+            padding: 60px 80px 60px 60px;
+        }
+
+        .skills-section-title {
+            font-family: 'Kode Mono', monospace;
+            font-size: .65rem; letter-spacing: .22em;
+            color: rgba(200,202,216,.25); text-transform: uppercase;
+            margin-bottom: 48px;
+            display: flex; align-items: center; gap: 16px;
+        }
+        .skills-section-title::after {
+            content: '';
+            flex: 1; height: 1px;
+            background: rgba(200,202,216,.08);
+        }
+
+        .skill-group { margin-bottom: 40px; }
+        .skill-group-label {
+            font-family: 'Kode Mono', monospace;
+            font-size: .62rem; letter-spacing: .18em;
+            color: rgba(200,202,216,.2); text-transform: uppercase;
+            margin-bottom: 14px;
+            display: flex; align-items: center; gap: 10px;
+        }
+        .skill-group-label::before {
+            content: '';
+            width: 6px; height: 1px;
+            background: rgba(200,202,216,.2);
+        }
+
+        .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+
+        .skill-tag {
+            padding: 7px 15px;
+            border: 1px solid rgba(200,202,216,.1);
+            border-radius: 3px;
+            font-family: 'Kode Mono', monospace;
+            font-size: .7rem; letter-spacing: .05em;
+            color: rgba(200,202,216,.45);
+            transition: border-color .3s, color .3s, background .3s;
+            position: relative;
+            overflow: hidden;
+        }
+        .skill-tag::before {
+            content: '';
+            position: absolute; inset: 0;
+            background: var(--tag-color, rgba(200,202,216,.03));
+            opacity: 0;
+            transition: opacity .3s;
+        }
+        .skill-tag:hover { border-color: rgba(200,202,216,.3); color: rgba(200,202,216,.9); }
+        .skill-tag:hover::before { opacity: 1; }
+
+        /* cores por grupo */
+        .group-frontend .skill-tag { --tag-color: rgba(100,140,255,.06); }
+        .group-frontend .skill-tag:hover { border-color: rgba(100,140,255,.4); color: rgba(150,180,255,.9); }
+        .group-backend  .skill-tag { --tag-color: rgba(100,220,160,.06); }
+        .group-backend  .skill-tag:hover { border-color: rgba(100,220,160,.4); color: rgba(120,220,160,.9); }
+        .group-db       .skill-tag { --tag-color: rgba(200,160,80,.06); }
+        .group-db       .skill-tag:hover { border-color: rgba(200,160,80,.4); color: rgba(200,175,100,.9); }
+        .group-devops   .skill-tag { --tag-color: rgba(200,100,200,.06); }
+        .group-devops   .skill-tag:hover { border-color: rgba(200,100,200,.4); color: rgba(210,130,210,.9); }
+
+        /* ── FOOTER STRIP ───────────────────────────────────────── */
+        .about-footer {
+            padding: 32px 80px;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .about-footer p {
+            font-family: 'Kode Mono', monospace;
+            font-size: .62rem; color: rgba(200,202,216,.2);
+            letter-spacing: .1em;
+        }
+        .about-footer-links { display: flex; gap: 28px; }
+        .about-footer-links a {
+            font-family: 'Kode Mono', monospace;
+            font-size: .62rem; color: rgba(200,202,216,.25);
+            text-decoration: none; letter-spacing: .08em;
+            transition: color .3s;
+        }
+        .about-footer-links a:hover { color: rgba(200,202,216,.8); }
+
+        /* ── RESPONSIVE ─────────────────────────────────────────── */
+        @media (max-width: 1024px) {
+            .about-hero { padding: 130px 40px 50px; flex-direction: column; align-items: flex-start; }
+            .about-hero-right { max-width: 100%; }
+            .about-body { grid-template-columns: 1fr; }
+            .photo-col { border-right: none; border-bottom: 1px solid rgba(200,202,216,.1); padding: 48px 40px; flex-direction: row; align-items: center; gap: 40px; }
+            .photo-wrap { max-width: 200px; }
+            .skills-col { padding: 48px 40px; }
+            .about-footer { padding: 28px 40px; }
+        }
+        @media (max-width: 640px) {
+            .about-hero { padding: 120px 24px 40px; }
+            .photo-col { flex-direction: column; align-items: flex-start; padding: 40px 24px; }
+            .skills-col { padding: 40px 24px; }
+            .about-footer { padding: 24px; flex-direction: column; gap: 12px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+
+<header>
+    <a href="index.html" class="logo">F</a>
+    <div class="header-right">
+        <button class="header-btn">PT</button>
+        <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+        </svg>
+        <div class="grid-icon" id="menuToggle">
+            <span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+        </div>
+    </div>
+</header>
+
+<!-- HERO -->
+<section class="about-hero">
+    <div class="about-hero-left">
+        <p class="about-tag">sobre mim</p>
+        <h1 class="about-title">
+            SOBRE<br>
+            <span class="outline">FERNANDO</span>
+        </h1>
+    </div>
+    <div class="about-hero-right">
+        <p class="about-desc">
+            Olá, meu nome é <strong>Fernando Chamussola</strong> — Engenhario Informático
+            e desenvolvedor <strong>Full Stack</strong> com foco em backend e criação
+            de interfaces modernas e funcionais.
+        </p>
+        <p class="about-desc">
+            Apaixonado por tecnologia, resolução de problemas e construção de
+            experiências digitais. Sempre a explorar novas ferramentas e
+            conceitos avançados.
+        </p>
+        <a href="#" class="resume-link">↓ currículo</a>
+    </div>
+</section>
+
+<!-- BODY: FOTO + SKILLS -->
+<div class="about-body">
+
+    <!-- FOTO -->
+    <div class="photo-col">
+        <div>
+            <div class="photo-wrap">
+                <img src="profile.jpeg" alt="Fernando">
+            </div>
+            <div class="photo-meta">
+                <span>baseado em</span>
+                <strong>Moçambique</strong>
+            </div>
+        </div>
+    </div>
+
+    <!-- SKILLS -->
+    <div class="skills-col">
+        <p class="skills-section-title">stack técnico</p>
+
+        <div class="skill-group group-frontend">
+            <p class="skill-group-label">Frontend</p>
+            <div class="skill-tags">
+                <span class="skill-tag">React</span>
+                <span class="skill-tag">Next.js</span>
+                <span class="skill-tag">TypeScript</span>
+                <span class="skill-tag">Tailwind CSS</span>
+                <span class="skill-tag">HTML / CSS</span>
+                <span class="skill-tag">JavaScript</span>
+            </div>
+        </div>
+
+        <div class="skill-group group-backend">
+            <p class="skill-group-label">Backend</p>
+            <div class="skill-tags">
+                <span class="skill-tag">Node.js</span>
+                <span class="skill-tag">Express</span>
+                <span class="skill-tag">REST API</span>
+                <span class="skill-tag">GraphQL</span>
+                <span class="skill-tag">Python</span>
+                <span class="skill-tag">CI4</span>
+            </div>
+        </div>
+
+        <div class="skill-group group-db">
+            <p class="skill-group-label">Banco de Dados</p>
+            <div class="skill-tags">
+                <span class="skill-tag">MySQL</span>
+                <span class="skill-tag">PostgreSQL</span>
+                <span class="skill-tag">MongoDB</span>
+                <span class="skill-tag">Database Design</span>
+            </div>
+        </div>
+
+        <div class="skill-group group-devops">
+            <p class="skill-group-label">DevOps & Ferramentas</p>
+            <div class="skill-tags">
+                <span class="skill-tag">Docker</span>
+                <span class="skill-tag">Git</span>
+                <span class="skill-tag">CI/CD</span>
+                <span class="skill-tag">GitHub</span>
+                <span class="skill-tag">Linux</span>
+                <span class="skill-tag">API Design</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- FOOTER STRIP -->
+<div class="about-footer">
+    <p>Fernando © 2025</p>
+    <div class="about-footer-links">
+        <a href="https://www.instagram.com/fernandoandre701/" target="_blank">↗ instagram</a>
+        <a href="https://www.linkedin.com/in/fernando-chamussola-996087356/" target="_blank">↗ linkedin</a>
+        <a href="https://github.com/FernandoChamussola" target="_blank">↗ github</a>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+
+    // ── CURSOR ────────────────────────────────────────────────────
+    const cursor = document.getElementById('cursor');
+    const dot    = document.getElementById('cursorDot');
+    let mx=0, my=0, lx=0, ly=0;
+    document.addEventListener('mousemove', e => { mx=e.clientX; my=e.clientY; });
+    (function tick() {
+        lx += (mx-lx)*.10; ly += (my-ly)*.10;
+        cursor.style.left=lx+'px'; cursor.style.top=ly+'px';
+        dot.style.left=mx+'px';   dot.style.top=my+'px';
+        requestAnimationFrame(tick);
+    })();
+    document.addEventListener('mouseover', e => {
+        const big = e.target.closest('a, button, .grid-icon');
+        cursor.style.width       = big ? '50px' : '28px';
+        cursor.style.height      = big ? '50px' : '28px';
+        cursor.style.borderColor = big ? 'rgba(200,202,216,.7)' : 'rgba(200,202,216,.4)';
+    });
+
+    // ── MENU OVERLAY ──────────────────────────────────────────────
+    const overlay = document.createElement('div');
+    overlay.id = 'navOverlay';
+    Object.assign(overlay.style, {
+        position: 'fixed', inset: '0', background: '#1e2030', zIndex: '2000',
+        display: 'flex', flexDirection: 'column', justifyContent: 'center',
+        padding: '0 10vw', opacity: '0', pointerEvents: 'none',
+        transition: 'opacity 0.45s cubic-bezier(0.77,0,0.175,1)',
+    });
+
+    overlay.innerHTML = `
+        <div style="position:absolute;top:0;left:0;right:0;padding:28px 36px;display:flex;justify-content:space-between;align-items:center;">
+            <div style="display:flex;align-items:center;gap:14px;">
+                <span style="font-family:'Barlow',sans-serif;font-weight:900;font-size:1.2rem;color:rgba(200,202,216,.65);border:1.5px solid rgba(200,202,216,.2);border-radius:50%;width:44px;height:44px;display:flex;align-items:center;justify-content:center;">F</span>
+                <span style="font-family:'Kode Mono',monospace;font-size:.75rem;color:rgba(200,202,216,.35);letter-spacing:.08em;">fernando / dev</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:18px;">
+                <span style="font-family:'Kode Mono',monospace;font-size:.72rem;color:rgba(200,202,216,.4);letter-spacing:.12em;">PT</span>
+                <button id="closeMenu" style="background:none;border:none;cursor:none;color:rgba(200,202,216,.5);display:flex;align-items:center;">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
+                </button>
+            </div>
+        </div>
+        <nav>
+            <ul id="navList" style="list-style:none;padding:0;margin:0;">
+                <li><span class="num">01</span><a href="index.html">Início</a></li>
+                <li><span class="num">02</span><a href="projetos.html">Projetos</a></li>
+                <li><span class="num">03</span><a href="sobre.html">Sobre</a></li>
+                <li><span class="num">04</span><a href="contato.html">Contato</a></li>
+            </ul>
+            <div style="margin-top:40px;display:flex;gap:36px;">
+                <a href="#" style="font-family:'Kode Mono',monospace;font-size:.82rem;color:rgba(200,202,216,.4);text-decoration:none;letter-spacing:.05em;">↗ instagram</a>
+                <a href="#" style="font-family:'Kode Mono',monospace;font-size:.82rem;color:rgba(200,202,216,.4);text-decoration:none;letter-spacing:.05em;">↗ linkedin</a>
+            </div>
+        </nav>
+    `;
+
+    const navStyle = document.createElement('style');
+    navStyle.textContent = `
+        #navList li { display:flex; align-items:baseline; gap:6px; overflow:hidden; padding:2px 0; }
+        #navList li .num { font-family:'Kode Mono',monospace; font-size:.72rem; color:rgba(200,202,216,.3); letter-spacing:.1em; }
+        #navList li a {
+            font-family:'Barlow',sans-serif; font-weight:900;
+            font-size:clamp(3rem,8vw,7rem); text-transform:uppercase;
+            color:rgba(240,242,255,.92); text-decoration:none; line-height:1;
+            display:block; transform:translateY(110%);
+            transition:color .3s, transform .65s cubic-bezier(0.16,1,0.3,1);
+        }
+        #navList li a:hover { color:rgba(200,202,216,.45); }
+        #navOverlay.open #navList li:nth-child(1) a { transform:translateY(0); transition-delay:.05s; }
+        #navOverlay.open #navList li:nth-child(2) a { transform:translateY(0); transition-delay:.10s; }
+        #navOverlay.open #navList li:nth-child(3) a { transform:translateY(0); transition-delay:.15s; }
+        #navOverlay.open #navList li:nth-child(4) a { transform:translateY(0); transition-delay:.20s; }
+    `;
+    document.head.appendChild(navStyle);
+    document.body.appendChild(overlay);
+
+    const menuToggle = document.getElementById('menuToggle');
+    let menuOpen = false;
+
+    function openMenu() {
+        menuOpen = true;
+        overlay.style.opacity = '1'; overlay.style.pointerEvents = 'all'; overlay.classList.add('open');
+        menuToggle.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(200,202,216,.7)" stroke-width="1.5"><path d="M18 6L6 18M6 6l12 12"/></svg>`;
+    }
+    function closeMenu() {
+        menuOpen = false;
+        overlay.style.opacity = '0'; overlay.style.pointerEvents = 'none'; overlay.classList.remove('open');
+        menuToggle.innerHTML = `<span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>`;
+        menuToggle.querySelectorAll('span').forEach(s => { s.style.cssText = 'width:4px;height:4px;background:rgba(200,202,216,1);border-radius:50%;display:block;'; });
+    }
+
+    menuToggle.addEventListener('click', () => menuOpen ? closeMenu() : openMenu());
+    document.getElementById('closeMenu').addEventListener('click', closeMenu);
+    overlay.querySelectorAll('a[href]').forEach(a => a.addEventListener('click', closeMenu));
+
+    // ── REVEAL ON SCROLL ──────────────────────────────────────────
+    const revealEls = document.querySelectorAll('.skill-group');
+    revealEls.forEach((el, i) => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(24px)';
+        el.style.transition = `opacity .7s ${i * .1}s, transform .7s ${i * .1}s`;
+    });
+    const obs = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+            if (e.isIntersecting) {
+                e.target.style.opacity = '1';
+                e.target.style.transform = 'translateY(0)';
+                obs.unobserve(e.target);
+            }
+        });
+    }, { threshold: .15 });
+    revealEls.forEach(el => obs.observe(el));
+
+});
+</script>
+</body>
+</html>

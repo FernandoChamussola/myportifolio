@@ -1,0 +1,85 @@
+[
+  {
+    "id": "fastbuild",
+    "name": "FastBuild",
+    "subtitle": "Suite de ferramentas para aceleração de desenvolvimento",
+    "description": "CRUD-CLI-Auto gera estruturas CRUD completas em Node.js seguindo padrão MVC, enquanto nxgo scaffolda templates admin Next.js responsivos com suporte a light/dark mode e API interceptors pré-configurados.",
+    "status": "ativo",
+    "tags": [
+      "Node.js",
+      "Next.js",
+      "CLI",
+      "MVC"
+    ],
+    "features": [
+      "Geração automática de CRUD",
+      "Arquitetura MVC",
+      "Scaffold de templates admin",
+      "Light/Dark mode",
+      "API interceptors",
+      "Produtividade para desenvolvimento"
+    ]
+  },
+  {
+    "id": "unizambeze-site",
+    "name": "UniZambeze - Site Oficial",
+    "subtitle": "Portal institucional universitário",
+    "description": "Portal web institucional da Universidade UniZambeze com gestão de conteúdo dinâmico, integração de dados acadêmicos e interface otimizada para alunos e docentes. Em desenvolvimento com arquitetura robusta e escalável.",
+    "status": "em_desenvolvimento",
+    "tags": [
+      "CI4",
+      "MySQL",
+      "PHP",
+      "Responsive"
+    ],
+    "features": [
+      "Gestão de conteúdo dinâmico",
+      "Integração acadêmica",
+      "Interface responsiva",
+      "Arquitetura escalável",
+      "Portal institucional"
+    ]
+  },
+  {
+    "id": "oruma",
+    "name": "ORUMA - Marketplace de Música",
+    "subtitle": "Distribuição digital de música moçambicana",
+    "description": "Plataforma de distribuição digital de música local moçambicana com sistema de pagamentos integrado (MPesa e Emola), reprodutor com preview em tempo real e download seguro. Infraestrutura completa de e-commerce musical.",
+    "status": "ativo",
+    "tags": [
+      "CI4",
+      "MySQL",
+      "Payment API",
+      "Audio Stream"
+    ],
+    "features": [
+      "Pagamento via MPesa",
+      "Pagamento via Emola",
+      "Streaming com preview",
+      "Download seguro",
+      "Marketplace musical",
+      "E-commerce digital"
+    ]
+  },
+  {
+    "id": "farol",
+    "name": "Farol - Platform DevOps",
+    "subtitle": "Monitoramento inteligente com IA",
+    "description": "Solução inteligente para monitoramento de containers e análise de logs com IA integrada. Detecta padrões de erro, sugere soluções automáticas e oferece terminal embarcado com ações pré-configuradas.",
+    "status": "em_desenvolvimento",
+    "tags": [
+      "DevOps",
+      "Docker",
+      "AI",
+      "Logs"
+    ],
+    "features": [
+      "Monitoramento de containers",
+      "Análise inteligente de logs",
+      "Sugestão automática de soluções",
+      "Terminal embarcado",
+      "Automação DevOps",
+      "Detecção de padrões"
+    ]
+  }
+]

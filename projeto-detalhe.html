@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-MZ">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projeto — Fernando</title>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;700;900&family=Kode+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="projeto.css">
+</head>
+<body>
+
+<div id="loader"><p class="loader-text">Carregando projeto...</p></div>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+
+<header>
+    <a href="projetos.html" class="logo">F</a>
+    <div class="grid-icon" id="menuToggle">
+        <span></span><span></span><span></span>
+        <span></span><span></span><span></span>
+        <span></span><span></span><span></span>
+    </div>
+</header>
+
+<a href="projetos.html" class="back-link">← projetos</a>
+
+<div id="notFound">
+    <h2>404</h2>
+    <p>projeto não encontrado</p>
+    <a href="projetos.html">→ ver todos os projetos</a>
+</div>
+
+<div id="projectContent">
+    <div class="content-wrapper">
+        <main>
+            <div class="project-hero-container">
+                <section class="project-hero">
+                    <div class="hero-gradient" id="heroGradient">
+                        <span class="hero-label" id="heroLabel"></span>
+                    </div>
+                </section>
+            </div>
+
+            <section class="project-content">
+                <div id="statusBadge" class="status-badge"></div>
+                <h1 class="project-name" id="projectName"></h1>
+                <p class="project-subtitle" id="projectSubtitle"></p>
+
+                <div class="project-info-grid">
+                    <div class="info-meta">
+                        <div class="meta-block">
+                            <span class="meta-label">Categoria</span>
+                            <div class="tags-wrap" id="projectTags"></div>
+                        </div>
+                        <div class="meta-block">
+                            <span class="meta-label">Estado</span>
+                            <span class="meta-value" id="projectStatusText"></span>
+                        </div>
+                    </div>
+                    <p class="project-description" id="projectDescription"></p>
+                </div>
+
+                <div class="features-section">
+                    <p class="features-title">funcionalidades</p>
+                    <div class="features-grid" id="featuresGrid"></div>
+                </div>
+
+                <div class="next-project" id="nextProject"></div>
+            </section>
+        </main>
+    </div>
+</div>
+
+<script src="projeto.js"></script>
+</body>
+</html>
