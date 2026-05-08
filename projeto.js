@@ -16,7 +16,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 "Light/Dark mode",
                 "API interceptors",
                 "Produtividade para desenvolvimento"
-            ]
+            ],
+            "link":"https://fastbuild.lovable.app/"
         },
         {
             "id": "unizambeze-site",
@@ -31,7 +32,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 "Interface responsiva",
                 "Arquitetura escalável",
                 "Portal institucional"
-            ]
+            ],
+            "link":"#"
         },
         {
             "id": "oruma",
@@ -47,7 +49,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 "Download seguro",
                 "Marketplace musical",
                 "E-commerce digital"
-            ]
+            ],
+            "link":"https://oruma.numenor.pro/"
         },
         {
             "id": "farol",
@@ -63,7 +66,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 "Terminal embarcado",
                 "Automação DevOps",
                 "Detecção de padrões"
-            ]
+            ],
+            "link":"#"
         }
         ,
         {
@@ -78,7 +82,22 @@ document.addEventListener('DOMContentLoaded', () => {
                 "Gerenciamento de portfólio",
                 "Relatórios detalhados",
                 "Gestão de microcréditos"
-            ]
+            ],
+            "link":"https://systemagt.duckdns.org/"
+        },
+        {
+            "id": "Conversor",
+            "name": "Conversor de Arquivos",
+            "subtitle": "Ferramenta de conversão de formatos",
+            "description": "Aplicação para conversão de arquivos entre diferentes formatos, com interface intuitiva e suporte para múltiplos tipos de arquivo.",
+            "status": "ativo",
+            "tags": ["Utilitário", "Conversão", "Arquivos"],
+            "features": [
+                "Conversão entre formatos",
+                "Interface intuitiva",
+                "Suporte a múltiplos tipos de arquivo"
+            ],
+            "link":"https://convert.encurt.be/"
         }
     ];
 
@@ -196,6 +215,7 @@ document.addEventListener('DOMContentLoaded', () => {
         'oruma':            { hero: 'linear-gradient(135deg,#251520,#180d18)', blob: 'rgba(200,80,180,.12)'  },
         'farol':            { hero: 'linear-gradient(135deg,#151e20,#0d1a18)', blob: 'rgba(60,200,160,.10)' },
         'SystemAGT':        { hero: 'linear-gradient(135deg,#2a1e20,#1a1418)', blob: 'rgba(255,80,80,.12)'  },
+        'Conversor':        { hero: 'linear-gradient(135deg,#201a25,#120d18)', blob: 'rgba(200,200,80,.12)' }
     };
 
     const statusLabels = {
@@ -254,6 +274,11 @@ document.addEventListener('DOMContentLoaded', () => {
             div.textContent = f;
             grid.appendChild(div);
         });
+        // Link do projeto
+        const link = document.getElementById('projectLink');
+        link.href = projeto.link;
+        link.target = "_blank";
+        
 
         // Próximo projeto
         const idx  = projetos.findIndex(p => p.id === id);

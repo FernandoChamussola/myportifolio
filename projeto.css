@@ -309,3 +309,16 @@ header {
 @media (max-width: 600px) {
     .features-grid { grid-template-columns: 1fr; }
 }
+
+.project-link a {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 10px 20px;
+    background: rgba(100,220,160,.1);
+    color: rgba(100,220,160,.9);
+    font-family: 'Kode Mono', monospace;
+    font-size: .82rem;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: background .3s, color .3s;
+}
