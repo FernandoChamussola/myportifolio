@@ -98,6 +98,76 @@ document.addEventListener('DOMContentLoaded', () => {
                 "Suporte a múltiplos tipos de arquivo"
             ],
             "link":"https://convert.encurt.be/"
+        },
+        {
+            "id": "eventro",
+            "name": "EVENTRO - Plataforma de Bilhetes",
+            "subtitle": "Venda de bilhetes, controlo de entradas e cashless para eventos",
+            "description": "Plataforma completa para eventos: venda de bilhetes por fases com controlo de lotação, bilhetes em PDF com QR code validados à entrada por scanner, pagamentos via M-Pesa e e-Mola, carteira cashless para consumos no evento e painel administrativo com finanças, relatórios, patrocinadores e gestão de stock.",
+            "status": "ativo",
+            "tags": ["Next.js", "TypeScript", "Prisma", "PostgreSQL"],
+            "features": [
+                "Venda de bilhetes por fases",
+                "Bilhetes em PDF com QR code",
+                "Validação por scanner à entrada",
+                "Pagamento via M-Pesa e e-Mola",
+                "Carteira cashless e carregamentos",
+                "Painel admin com relatórios e finanças"
+            ],
+            "link":"https://eventro.kokwana.cloud/"
+        },
+        {
+            "id": "findlink",
+            "name": "FindLink - Prospeção de Clientes",
+            "subtitle": "Leads, CRM e campanhas de WhatsApp com IA",
+            "description": "Plataforma de prospeção que encontra negócios locais através da Google Places API e identifica os que ainda não têm website como oportunidades de venda. Cada lead recebe uma pontuação e entra num CRM, com campanhas de WhatsApp em que a IA (Gemini) escreve as mensagens e responde às conversas, passando para um humano quando necessário.",
+            "status": "ativo",
+            "tags": ["Next.js", "Node.js", "Prisma", "WhatsApp", "AI"],
+            "features": [
+                "Pesquisa de negócios por cidade e categoria",
+                "Deteção de negócios sem website",
+                "Pontuação de leads e CRM",
+                "Campanhas de WhatsApp",
+                "Respostas automáticas com IA",
+                "Filas de envio com BullMQ e Redis"
+            ],
+            "link":"https://findlink.duckdns.org/"
+        },
+        {
+            "id": "karaoke",
+            "name": "Karaoke em Casa",
+            "subtitle": "Transforma qualquer música em karaoke",
+            "description": "Aplicação que transforma qualquer música em karaoke: carrega um MP3 ou cola um link do YouTube, a IA (Demucs) separa a voz do instrumental e a letra sincronizada vem do LRCLIB ou é transcrita com faster-whisper palavra a palavra. O palco acende a letra em tempo real no browser ou na TV, com voz guia opcional e ajuste de atraso.",
+            "status": "ativo",
+            "tags": ["Python", "FastAPI", "AI", "Docker"],
+            "features": [
+                "Separação de voz com Demucs",
+                "Letra sincronizada palavra a palavra",
+                "Transcrição com faster-whisper",
+                "Download de YouTube e SoundCloud",
+                "Voz guia e ajuste de atraso",
+                "Modo palco para TV"
+            ],
+            "link":"https://kamusic.duckdns.org/"
+        },
+        {
+            "id": "lojaCamisola",
+            "name": "Jacket Masters - Loja Animada",
+            "subtitle": "Landing page e loja de casacos com animações premium",
+            "description": "Loja online de casacos com animações de alto nível: o tema da página muda com a cor do casaco em destaque, troca de produto em diagonal, grelha de coleção com revelação em cascata, vista rápida que expande a partir do cartão e casaco que voa para o carrinho. O vídeo de apresentação foi renderizado frame a frame com Playwright e ffmpeg.",
+            "status": "em_desenvolvimento",
+            "tags": ["Next.js", "GSAP", "Tailwind", "Animação"],
+            "features": [
+                "Tema que muda com a cor do produto",
+                "Troca de produto em diagonal",
+                "Reveal em cascata da coleção",
+                "Vista rápida com GSAP Flip",
+                "Animação de voar para o carrinho",
+                "Preço por tamanho em MZN"
+            ],
+            "link":"#",
+            "video":"lojaCamisola-demo.mp4",
+            "poster":"lojaCamisola.png"
         }
     ];
 
@@ -215,7 +285,11 @@ document.addEventListener('DOMContentLoaded', () => {
         'oruma':            { hero: 'linear-gradient(135deg,#251520,#180d18)', blob: 'rgba(200,80,180,.12)'  },
         'farol':            { hero: 'linear-gradient(135deg,#151e20,#0d1a18)', blob: 'rgba(60,200,160,.10)' },
         'SystemAGT':        { hero: 'linear-gradient(135deg,#2a1e20,#1a1418)', blob: 'rgba(255,80,80,.12)'  },
-        'Conversor':        { hero: 'linear-gradient(135deg,#201a25,#120d18)', blob: 'rgba(200,200,80,.12)' }
+        'Conversor':        { hero: 'linear-gradient(135deg,#201a25,#120d18)', blob: 'rgba(200,200,80,.12)' },
+        'eventro':          { hero: 'linear-gradient(135deg,#221a2e,#140d1e)', blob: 'rgba(165,85,247,.14)' },
+        'findlink':         { hero: 'linear-gradient(135deg,#132523,#0d1a1c)', blob: 'rgba(40,200,140,.12)' },
+        'karaoke':          { hero: 'linear-gradient(135deg,#231530,#120c1e)', blob: 'rgba(240,80,180,.13)' },
+        'lojaCamisola':     { hero: 'linear-gradient(135deg,#2e1a0d,#1c0f08)', blob: 'rgba(255,120,30,.14)' }
     };
 
     const statusLabels = {
@@ -278,7 +352,16 @@ document.addEventListener('DOMContentLoaded', () => {
         const link = document.getElementById('projectLink');
         link.href = projeto.link;
         link.target = "_blank";
-        
+        if (!projeto.link || projeto.link === '#') link.parentElement.style.display = 'none';
+
+        // Vídeo de apresentação
+        if (projeto.video) {
+            const video = document.getElementById('projectVideo');
+            video.src = projeto.video;
+            if (projeto.poster) video.poster = projeto.poster;
+            document.getElementById('videoSection').style.display = 'block';
+        }
+
 
         // Próximo projeto
         const idx  = projetos.findIndex(p => p.id === id);

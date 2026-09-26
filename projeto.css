@@ -229,6 +229,18 @@ header {
 }
 
 /* FEATURES */
+.video-section {
+    display: none;
+    margin-top: 60px;
+    border-top: 1px solid rgba(255,255,255,.06);
+    padding-top: 40px;
+}
+.video-section video {
+    width: 100%; display: block;
+    aspect-ratio: 16 / 9;
+    background: #000;
+    border-radius: 16px;
+}
 .features-section {
     margin-top: 60px;
     border-top: 1px solid rgba(255,255,255,.06);
